@@ -8,6 +8,7 @@ on:
 jobs:
   run-script:
     runs-on: ubuntu-24.04
+    timeout-minutes: 35
 
     permissions:
       contents: write
@@ -30,6 +31,7 @@ jobs:
           API_KEY_ICN: ${{ secrets.API_KEY_ICN }}
 
       - name: Commit and push if changed
+        if: ${{ !cancelled() }}
         run: |
           git config --global user.name "GitHub Action Bot"
           git config --global user.email "actions@github.com"
